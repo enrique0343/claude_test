@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onda"
+version = "1.0.0"
+description = "Recolecta grabaciones del Plaud Note Pro, las transcribe y las analiza con la API de Claude."
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.0",
+    "faster-whisper>=1.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+onda = "onda.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+onda = ["plantillas/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

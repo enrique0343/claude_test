@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Arranca `onda vigilar` al iniciar sesión en el Mac y lo relanza si se cae.
+     Sustituya las dos apariciones de /RUTA/AL/REPO por la carpeta del repositorio. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>com.avante.onda</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/RUTA/AL/REPO/.venv/bin/onda</string>
+        <string>vigilar</string>
+    </array>
+    <key>WorkingDirectory</key><string>/RUTA/AL/REPO</string>
+    <key>RunAtLoad</key><true/>
+    <key>KeepAlive</key><true/>
+    <key>ThrottleInterval</key><integer>60</integer>
+    <key>StandardOutPath</key><string>/tmp/onda.log</string>
+    <key>StandardErrorPath</key><string>/tmp/onda.log</string>
+</dict>
+</plist>
